@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Line } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -19,7 +19,28 @@ const labels = ['6 AM', '8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM', '8 PM'
 const demandData = [20, 30, 45, 60, 48, 72, 88, 95, 90]
 const supplyData = [15, 28, 40, 55, 46, 70, 82, 90, 92]
 
-export default function RecentTrend({data}) {
+export default function RecentTrend() {
+  const [data, setData] = useState();
+  // you can use data prop to show actual data from api if needed
+  // or use fetching inside useEffect
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch('API_ENDPOINT_FOR_RECENT_TRENDS');
+        const jsonData = await res.json();
+        setData(jsonData);
+      } catch (error) {
+        console.error('Error fetching recent trends data:', error);
+      }
+    }
+
+    fetchData();
+  
+    return () => {
+      // cleanup if needed
+    }
+  }, [])
+  
   return (
     <div className="p-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

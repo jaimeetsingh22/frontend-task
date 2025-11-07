@@ -7,6 +7,7 @@ import logo from '../logo.png' // ensure logo exists at src/logo.png
 
 export default function Dashboard() {
     const [open, setOpen] = useState(false);
+    // use data for showing actual dashboard data from api
     const [data, setData] = useState();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -14,6 +15,7 @@ export default function Dashboard() {
     // i will leave space for api callings if needed in future
 
     useEffect(() => {
+        // set loading false after 1 second for demo purpose
        const clear = setTimeout(() => {
             setLoading(false);
         }, 1000);
@@ -22,7 +24,7 @@ export default function Dashboard() {
             try {
                 const res = await fetch('API_ENDPOINT_FOR_DASHBOARD_DATA');
                 const jsonData = await res.json();
-                setData(jsonData);
+                setData(jsonData); // set the fetched data
                 if (jsonData.ok) {
                     setLoading(false);
                     setError(null);
