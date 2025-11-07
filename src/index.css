@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+
+/* Make sure the root takes full height */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Dark gradient background like in the design */
+body {
+  background-color: #0a0f13;
+  background-image: radial-gradient(
+    circle at 50% 10%,
+    rgba(10, 18, 22, 0.7) 0%,
+    rgba(6, 10, 12, 0.85) 40%,
+    rgba(3, 6, 8, 0.95) 100%
+  );
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+/* Card background with subtle transparency & blur */
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1rem;
+}
+
+/* Input fields (used in Login) */
+.input-glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.input-glass:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* Drop shadow for logo images */
+.logo-shadow {
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+
+
+
+/* Extra-strong blur used for sidebar background */
+.backdrop-blur-xxl {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Page dim effect when sidebar is open */
+.dimmed {
+  filter: brightness(0.6);
+  opacity: 0.95;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.undimmed {
+  filter: none;
+  opacity: 1;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+
+
+/* Sidebar collapsed thin strip visibility */
+aside.fixed.left-0.top-0.bottom-0.w-16 > div {
+  background: rgba(12, 16, 18, 0.8);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Smooth transitions for sidebar open/close */
+aside {
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* ----------------------------------------
+   ✨ Scrollbar (Optional)
+   ---------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
